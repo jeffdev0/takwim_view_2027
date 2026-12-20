@@ -1,6 +1,11 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.2",
+  "brand_name": "EagleView Calendar",
+  "brand_icon": "",
+  "is_exported_bundle": true,
+  "hide_zip_export": true,
+  "default_color_mode": "dark",
   "default_json_source": "./data_snapshot.json",
   "include_snapshot": true,
-  "generated_at": "2026-12-11T08:12:35.634Z"
+  "generated_at": "2026-12-20T09:31:52.356Z"
 }

@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EagleView Calendar</title>
+    <title>Calendar</title>
     <meta
       name="description"
       content="Local-first multi-department calendar and resource scheduling web application with smart clash detection, offline holiday presets, and portable ZIP export."
     />
-    <meta property="og:title" content="EagleView Calendar" />
+    <meta property="og:title" content="Calendar" />
     <meta
       property="og:description"
       content="Local-first multi-department calendar and resource scheduling web application with smart clash detection, offline holiday presets, and portable ZIP export."
@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Dx5Hcu8w.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-Cb_S7fmZ.css">
+    <script type="module" crossorigin src="./assets/index-5bx2YG94.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-CGKBCsOl.css">
   <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
   <body>
     <div class="app-shell">
@@ -31,14 +31,15 @@
           <button
             type="button"
             id="mobile-filters-btn"
-            class="btn-icon mobile-only-btn"
-            data-i18n-aria="action_filters"
-            aria-label="Filters"
+            class="btn-icon sidebar-toggle-btn"
+            aria-controls="sidebar-panel"
+            aria-expanded="true"
+            data-i18n-aria="action_toggle_sidebar"
+            aria-label="Toggle sidebar"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="18" x2="20" y2="18" />
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <line x1="9" y1="3" x2="9" y2="21" />
             </svg>
           </button>
           <span class="brand-mark" aria-hidden="true">
@@ -49,7 +50,9 @@
               <line x1="11" y1="18" x2="18" y2="18" />
             </svg>
           </span>
-          <h1 class="brand-title" data-i18n="app_title">EagleView Calendar</h1>
+          <a href="./" class="brand-link">
+            <h1 class="brand-title" data-i18n="app_title">Calendar</h1>
+          </a>
         </div>
 
         <div class="topbar-center">
@@ -74,7 +77,26 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               <span class="view-tab-label" data-i18n="view_list">List</span>
             </button>
+            <button type="button" class="view-tab" role="tab" data-view-mode="table" aria-selected="false" data-i18n-aria="view_table">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/><line x1="15" y1="10" x2="15" y2="20"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+              <span class="view-tab-label" data-i18n="view_table">Table</span>
+            </button>
           </div>
+        </div>
+
+        <div class="search-box topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="search-events-input"
+            class="input-control"
+            data-i18n-placeholder="filter_search_placeholder"
+            placeholder="Search events, tags..."
+            aria-label="Search events and resource tags"
+          />
         </div>
 
         <div class="topbar-actions">
@@ -85,24 +107,6 @@
               <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
             <span id="clash-inspector-label" class="tabular-nums">0 Clashes</span>
-          </button>
-
-          <button type="button" id="bulk-import-btn" class="btn desktop-only-btn" data-i18n-aria="action_bulk_import">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-            <span class="btn-label-hide-sm" data-i18n="action_bulk_import">Bulk JSON</span>
-          </button>
-
-          <button type="button" id="export-zip-btn" class="btn desktop-only-btn" data-i18n-aria="action_export_zip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="21 8 21 21 3 21 3 8" />
-              <rect x="1" y="3" width="22" height="5" />
-              <line x1="10" y1="12" x2="14" y2="12" />
-            </svg>
-            <span class="btn-label-hide-sm" data-i18n="action_export_zip">Export ZIP</span>
           </button>
 
           <div class="notif-wrapper">
@@ -127,8 +131,6 @@
             </div>
           </div>
 
-          <button type="button" id="toggle-color-mode-btn" class="btn-icon" aria-label="Switch to Dark Mode"></button>
-
           <button type="button" id="new-event-btn" class="btn btn-primary" data-i18n-aria="action_new_event">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19" />
@@ -143,22 +145,33 @@
       <div class="workspace-body">
         <aside id="sidebar-panel" class="sidebar" aria-label="Calendar filters and settings">
           <div class="sidebar-section">
-            <div class="search-box">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input
-                type="search"
-                id="search-events-input"
-                class="input-control"
-                data-i18n-placeholder="filter_search_placeholder"
-                placeholder="Search events, tags..."
-                aria-label="Search events and resource tags"
-              />
+            <div class="sidebar-tools-grid sidebar-primary-actions">
+              <button type="button" id="sidebar-bulk-btn" class="btn btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span data-i18n="action_bulk_import">JSON Source</span>
+              </button>
+              <button type="button" id="sidebar-zip-btn" class="btn btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="21 8 21 21 3 21 3 8" />
+                  <rect x="1" y="3" width="22" height="5" />
+                  <line x1="10" y1="12" x2="14" y2="12" />
+                </svg>
+                <span data-i18n="action_export_zip">Export ZIP</span>
+              </button>
             </div>
 
             <div class="toggle-list">
+              <button type="button" id="toggle-color-mode-btn" class="toggle-item" aria-pressed="false" aria-label="Dark Mode">
+                <span class="toggle-item-left">
+                  <span id="toggle-color-mode-icon" class="sidebar-mode-icon" aria-hidden="true"></span>
+                  <span class="toggle-item-label" data-i18n="sidebar_dark_mode">Dark Mode</span>
+                </span>
+                <span class="switch-track" aria-hidden="true"></span>
+              </button>
               <button type="button" id="filter-clashes-only-btn" class="toggle-item" aria-pressed="false">
                 <span class="toggle-item-label" data-i18n="filter_clashes_only">Clashes Only</span>
                 <span class="switch-track" aria-hidden="true"></span>
@@ -176,6 +189,14 @@
               <button type="button" id="manage-depts-btn" class="btn btn-sm" data-i18n="action_edit">Edit</button>
             </div>
             <div id="sidebar-dept-list" class="toggle-list"></div>
+          </div>
+
+          <div id="sidebar-sources-section" class="sidebar-section" hidden>
+            <div class="section-header-row">
+              <h2 class="section-title" data-i18n="sidebar_data_sources">Data Sources</h2>
+              <button type="button" id="show-all-sources-btn" class="btn btn-sm" hidden data-i18n="action_show_all">Show All</button>
+            </div>
+            <div id="sidebar-source-list" class="toggle-list"></div>
           </div>
 
           <div class="sidebar-section">
@@ -234,10 +255,6 @@
           </div>
 
           <div class="sidebar-section">
-            <div class="sidebar-tools-grid mobile-only-grid">
-              <button type="button" id="sidebar-bulk-btn" class="btn btn-sm" data-i18n="action_bulk_import">Bulk JSON</button>
-              <button type="button" id="sidebar-zip-btn" class="btn btn-sm" data-i18n="action_export_zip">Export ZIP</button>
-            </div>
             <div class="sidebar-tools-grid">
               <button type="button" id="export-json-btn" class="btn btn-sm" data-i18n="action_export_json">Backup JSON</button>
               <label class="btn btn-sm" style="cursor:pointer;">
@@ -364,6 +381,10 @@
               <div class="ro-meta-item">
                 <span class="ro-meta-label">ID</span>
                 <span id="ro-id" class="ro-meta-value mono"></span>
+              </div>
+              <div id="ro-source-wrap" class="ro-meta-item ro-full" hidden>
+                <span class="ro-meta-label" data-i18n="ro_data_source">Data Source</span>
+                <span id="ro-source" class="ro-meta-value"></span>
               </div>
               <div class="ro-meta-item ro-full">
                 <span class="ro-meta-label" data-i18n="ro_resource_tags">Resource Tags</span>
@@ -505,8 +526,33 @@
           </button>
         </div>
 
+        <div class="modal-tabs" role="tablist" aria-label="JSON source input method">
+          <button type="button" id="bulk-tab-paste" class="modal-tab active" role="tab" aria-selected="true" data-bulk-tab="paste" data-i18n="bulk_tab_paste">
+            Paste / Upload File
+          </button>
+          <button type="button" id="bulk-tab-url" class="modal-tab" role="tab" aria-selected="false" data-bulk-tab="url" data-i18n="bulk_tab_url">
+            External URL
+          </button>
+        </div>
+
         <div class="modal-body">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div id="bulk-url-panel" class="json-url-panel" hidden>
+            <label class="form-label" for="bulk-json-url-input" data-i18n="bulk_url_label">External JSON URL or Local Path</label>
+            <div class="json-url-row">
+              <input
+                type="url"
+                id="bulk-json-url-input"
+                class="input-control mono"
+                data-i18n-placeholder="bulk_url_placeholder"
+                placeholder="https://example.com/schedule.json or ./data/schedule.json"
+                aria-label="External JSON URL"
+              />
+              <button type="button" id="bulk-fetch-url-btn" class="btn btn-primary btn-sm" data-i18n="bulk_fetch_url_btn">Fetch JSON</button>
+            </div>
+            <span class="zip-source-hint" data-i18n="bulk_url_hint">Fetches JSON into the validator preview below (remote servers must allow CORS).</span>
+          </div>
+
+          <div id="bulk-paste-toolbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <button type="button" id="bulk-load-array-btn" class="btn btn-sm" data-i18n="bulk_load_sample_array">Load Sample Array [...]</button>
               <button type="button" id="bulk-load-sample-btn" class="btn btn-sm" data-i18n="bulk_load_sample">Load Full Schema {...}</button>
@@ -521,10 +567,41 @@
           <textarea
             id="bulk-json-textarea"
             class="textarea-control mono"
-            rows="8"
+            rows="7"
             aria-label="Bulk JSON input"
             placeholder='[ { "title": "Quarterly Strategy", "start_at": "2026-12-15T09:00:00+08:00" }, ... ] or { "events": [...] }'
           ></textarea>
+
+          <div class="import-mode-bar" role="radiogroup" aria-label="Import mode">
+            <span class="form-label" style="margin:0;" data-i18n="bulk_import_mode_label">Apply Mode</span>
+            <div class="import-mode-options">
+              <label class="import-mode-option">
+                <input type="radio" name="bulk_import_mode" id="bulk-mode-merge" value="merge" checked />
+                <span class="import-mode-text">
+                  <strong data-i18n="bulk_mode_merge">Merge with existing</strong>
+                  <small data-i18n="bulk_mode_merge_desc">Keep current events &amp; add incoming items</small>
+                </span>
+              </label>
+              <label class="import-mode-option is-danger">
+                <input type="radio" name="bulk_import_mode" id="bulk-mode-replace" value="replace" />
+                <span class="import-mode-text">
+                  <strong data-i18n="bulk_mode_replace">Clear existing &amp; replace</strong>
+                  <small data-i18n="bulk_mode_replace_desc">Wipe current data before importing</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="bulk-source-label-field" class="form-field bulk-source-label-field">
+            <label class="form-label" for="bulk-source-label-input" data-i18n="bulk_source_label">Source Name (to show / hide after merge)</label>
+            <input
+              type="text"
+              id="bulk-source-label-input"
+              class="input-control"
+              maxlength="60"
+              placeholder="JSON Batch #1"
+            />
+          </div>
 
           <div id="bulk-parse-error" class="form-error-banner" hidden></div>
           <div id="bulk-validation-summary" class="validation-summary-bar"></div>
@@ -537,7 +614,7 @@
             <span data-i18n="bulk_skip_invalid">Skip invalid rows on commit</span>
           </label>
           <button type="button" class="btn" data-close-bulk="true" data-i18n="action_cancel">Cancel</button>
-          <button type="button" id="bulk-commit-btn" class="btn btn-primary" disabled data-i18n="bulk_commit_btn">Add Valid & Warnings</button>
+          <button type="button" id="bulk-commit-btn" class="btn btn-primary" disabled data-i18n="bulk_commit_btn">Merge Valid &amp; Warnings</button>
         </div>
       </div>
     </div>
@@ -593,39 +670,96 @@
           </button>
         </div>
 
-        <form id="zip-export-form" class="modal-body" novalidate>
-          <div id="zip-error-banner" class="form-error-banner" hidden></div>
+        <form id="zip-export-form" class="zip-export-form" novalidate>
+          <div class="modal-body">
+            <div id="zip-error-banner" class="form-error-banner" hidden></div>
 
-          <div class="form-field">
-            <label class="form-label" for="zip-source-mode" data-i18n="zip_source_mode_label">Default JSON Source Mode</label>
-            <select id="zip-source-mode" class="select-control">
-              <option value="snapshot" data-i18n="zip_mode_snapshot">Bundled Snapshot (./data_snapshot.json)</option>
-              <option value="local" data-i18n="zip_mode_local">Custom Local Path (./...)</option>
-              <option value="url" data-i18n="zip_mode_url">Remote URL (https://...)</option>
-            </select>
+            <div class="form-field">
+              <label class="form-label" for="zip-source-mode" data-i18n="zip_source_mode_label">Default JSON Source Mode</label>
+              <select id="zip-source-mode" class="select-control">
+                <option value="snapshot" data-i18n="zip_mode_snapshot">Bundled Snapshot (./data_snapshot.json)</option>
+                <option value="local" data-i18n="zip_mode_local">Custom Local Path (./...)</option>
+                <option value="url" data-i18n="zip_mode_url">Remote URL (https://...)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="zip-json-source-input" data-i18n="zip_source_input_label">default_json_source (URL or ./path)</label>
+              <input type="text" id="zip-json-source-input" class="input-control mono" required placeholder="./data_snapshot.json" />
+              <span class="zip-source-hint" data-i18n="zip_source_hint">Saved into bundle_config.json inside the ZIP. Loaded automatically on first launch when IndexedDB is empty.</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="zip-brand-name" data-i18n="zip_brand_name_label">Brand Text (brand_name)</label>
+                <input
+                  type="text"
+                  id="zip-brand-name"
+                  class="input-control"
+                  maxlength="80"
+                  data-i18n-placeholder="zip_brand_name_placeholder"
+                  placeholder="Calendar"
+                />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="zip-brand-icon" data-i18n="zip_brand_icon_label">Brand Icon (brand_icon)</label>
+                <input
+                  type="text"
+                  id="zip-brand-icon"
+                  class="input-control mono"
+                  maxlength="300"
+                  data-i18n-placeholder="zip_brand_icon_placeholder"
+                  placeholder="./logo.png, https://..., or 📅"
+                />
+              </div>
+              <div class="form-field full-span">
+                <span class="zip-source-hint" data-i18n="zip_brand_hint">Editable anytime in bundle_config.json after export without rebuilding.</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="zip-color-mode" data-i18n="zip_color_mode_label">Default Theme Mode (default_color_mode)</label>
+              <select id="zip-color-mode" class="select-control">
+                <option value="light" data-i18n="zip_color_mode_light">Light Mode</option>
+                <option value="dark" data-i18n="zip_color_mode_dark">Dark Mode</option>
+                <option value="system" data-i18n="zip_color_mode_system">Follow System (OS)</option>
+              </select>
+            </div>
+
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;">
+              <input type="checkbox" id="zip-include-snapshot" checked />
+              <span data-i18n="zip_include_snapshot_label">Include current data_snapshot.json inside ZIP</span>
+            </label>
+
+            <span class="zip-source-hint" data-i18n="zip_hide_export_note">The Export ZIP button is automatically hidden inside the exported bundle (hide_zip_export: true).</span>
+
+            <div class="form-field">
+              <span class="form-label" data-i18n="zip_config_preview_label">bundle_config.json preview</span>
+              <pre id="zip-config-preview" class="zip-config-preview mono"></pre>
+            </div>
           </div>
 
-          <div class="form-field">
-            <label class="form-label" for="zip-json-source-input" data-i18n="zip_source_input_label">default_json_source (URL or ./path)</label>
-            <input type="text" id="zip-json-source-input" class="input-control mono" required placeholder="./data_snapshot.json" />
-            <span class="zip-source-hint" data-i18n="zip_source_hint">Saved into bundle_config.json inside the ZIP. Loaded automatically on first launch when IndexedDB is empty.</span>
-          </div>
-
-          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;">
-            <input type="checkbox" id="zip-include-snapshot" checked />
-            <span data-i18n="zip_include_snapshot_label">Include current data_snapshot.json inside ZIP</span>
-          </label>
-
-          <div class="form-field">
-            <span class="form-label" data-i18n="zip_config_preview_label">bundle_config.json preview</span>
-            <pre id="zip-config-preview" class="zip-config-preview mono"></pre>
-          </div>
-
-          <div class="modal-footer" style="padding:12px 0 0;border-top:1px solid var(--border-hairline);">
+          <div class="modal-footer">
             <button type="button" class="btn" data-close-zip-modal="true" data-i18n="action_cancel">Cancel</button>
             <button type="submit" id="zip-confirm-export-btn" class="btn btn-primary" data-i18n="zip_confirm_btn">Download ZIP</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- UNSAVED CHANGES CONFIRMATION MODAL -->
+    <div id="unsaved-confirm-modal" class="modal-overlay modal-overlay-top" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-confirm-title">
+      <div class="modal-dialog modal-dialog-compact">
+        <div class="modal-header">
+          <h2 id="unsaved-confirm-title" class="modal-title" data-i18n="unsaved_modal_title">Unsaved Changes</h2>
+        </div>
+        <div class="modal-body">
+          <p class="unsaved-confirm-text" data-i18n="unsaved_modal_message">You have unsaved changes. If you close now, your changes will be lost.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="unsaved-keep-btn" class="btn" data-i18n="unsaved_keep_btn">Keep Editing</button>
+          <button type="button" id="unsaved-discard-btn" class="btn btn-danger" data-i18n="unsaved_discard_btn">Discard &amp; Close</button>
+        </div>
       </div>
     </div>
 
